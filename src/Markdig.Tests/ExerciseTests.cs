@@ -1,3 +1,5 @@
+
+
 using NUnit.Framework;
 
 namespace Markdig.Tests
@@ -19,6 +21,12 @@ namespace Markdig.Tests
         {
             var html = Markdown.ToHtml("```\nname = \"Dana\"\n```");
             Assert.AreEqual("<pre><code>name = &quot;Dana&quot;\n</code></pre>\n", html);
+        }
+        [Test]
+        public void ParseEmptyDocumentWithTriviaDoesNotThrow()
+        {
+            var document = Markdown.Parse("", trackTrivia: true);
+            Assert.IsNotNull(document);
         }
     }
 }
