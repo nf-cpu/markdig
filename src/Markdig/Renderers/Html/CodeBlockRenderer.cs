@@ -49,7 +49,7 @@ namespace Markdig.Renderers.Html
                             .WriteRaw('>');
                 }
 
-                renderer.WriteLeafRawLines(obj, true, true, true);
+                renderer.WriteLeafRawLines(obj, true, renderer.EnableHtmlEscape, true);
 
                 if (renderer.EnableHtmlForBlock)
                 {
@@ -77,7 +77,7 @@ namespace Markdig.Renderers.Html
                     renderer.WriteRaw('>');
                 }
 
-                renderer.WriteLeafRawLines(obj, true, true);
+                renderer.WriteLeafRawLines(obj, true, renderer.EnableHtmlEscape);
 
                 if (renderer.EnableHtmlForBlock)
                 {
