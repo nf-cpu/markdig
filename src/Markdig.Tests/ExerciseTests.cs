@@ -52,5 +52,13 @@ namespace Markdig.Tests
             var link = document.Descendants<LinkInline>().First();
             Assert.AreEqual("one" + newLine + "two", link.Title);
         }
+
+
+        [TestCase("-\n\n-\n\n  foo", "<ul>\n<li></li>\n<li></li>\n</ul>\n<p>foo</p>\n")]
+        [TestCase("-\n\n  foo", "<ul>\n<li></li>\n</ul>\n<p>foo</p>\n")]
+        public void ToHtml_EmptyListItem_DoesNotSwallowParagraph(string markdown, string expected)
+        {
+            Assert.AreEqual(expected, Markdown.ToHtml(markdown));
+        }
     }
 }
