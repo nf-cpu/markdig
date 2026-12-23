@@ -553,6 +553,7 @@ namespace Markdig.Helpers
                         if (c == '\r' && text.PeekChar() == '\n')
                         {
                             buffer.Append('\n');
+                            text.SkipChar();
                         }
                         continue;
                     }
@@ -649,6 +650,7 @@ namespace Markdig.Helpers
                         if (c == '\r' && text.PeekChar() == '\n')
                         {
                             buffer.Append('\n');
+                            text.SkipChar();
                         }
                         continue;
                     }
