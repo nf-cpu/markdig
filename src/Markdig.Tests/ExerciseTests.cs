@@ -1,4 +1,6 @@
-
+using System.Linq;
+using Markdig.Syntax;
+using Markdig.Syntax.Inlines;
 
 using NUnit.Framework;
 
@@ -27,6 +29,20 @@ namespace Markdig.Tests
         {
             var document = Markdown.Parse("", trackTrivia: true);
             Assert.IsNotNull(document);
+        }
+        [TestCase("\n")]
+        [TestCase("\r\n")]
+        public void LinkTitleKeepsNewLine(string newLine)
+        {
+            var html = Markdown.ToHtml("[a](b 'one" + newLine + "two')");
+            StringAssert.Contains("title=\"one" + newLine + "two\"", html);
+        }
+        [Test]
+        public void LinkTitleWithTriviaKeepsNewLine()
+        {
+            var document = Markdown.Parse("[a](b 'one\r\ntwo')", trackTrivia: true);
+            var link = document.Descendants<LinkInline>().First();
+            Assert.AreEqual("one\r\ntwo", link.Title);
         }
     }
 }
