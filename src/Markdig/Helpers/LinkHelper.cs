@@ -550,10 +550,6 @@ namespace Markdig.Helpers
                             hasOnlyWhiteSpacesSinceLastLine = -1;
                         }
                         buffer.Append(c);
-                        if (c == '\r' && text.PeekChar() == '\n')
-                        {
-                            buffer.Append('\n');
-                        }
                         continue;
                     }
 
@@ -646,10 +642,6 @@ namespace Markdig.Helpers
                             hasOnlyWhiteSpacesSinceLastLine = -1;
                         }
                         buffer.Append(c);
-                        if (c == '\r' && text.PeekChar() == '\n')
-                        {
-                            buffer.Append('\n');
-                        }
                         continue;
                     }
 
