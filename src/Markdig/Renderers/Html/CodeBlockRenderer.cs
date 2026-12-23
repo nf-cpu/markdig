@@ -48,8 +48,8 @@ namespace Markdig.Renderers.Html
                                 cls => cls.StartsWith(infoPrefix, StringComparison.Ordinal) ? cls.Substring(infoPrefix.Length) : cls)
                             .WriteRaw('>');
                 }
-
-                renderer.WriteLeafRawLines(obj, true, true, true);
+                renderer.WriteLeafRawLines(obj, true, renderer.EnableHtmlEscape, true);
+                
 
                 if (renderer.EnableHtmlForBlock)
                 {
@@ -77,7 +77,7 @@ namespace Markdig.Renderers.Html
                     renderer.WriteRaw('>');
                 }
 
-                renderer.WriteLeafRawLines(obj, true, true);
+                renderer.WriteLeafRawLines(obj, true, renderer.EnableHtmlEscape);
 
                 if (renderer.EnableHtmlForBlock)
                 {
