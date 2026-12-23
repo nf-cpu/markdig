@@ -296,6 +296,7 @@ namespace Markdig.Parsers
 
             if (currentParent != null)
             {
+currentParent.CountBlankLinesReset = 0;
                 // If we have a new list item, close the previous one
                 if (currentListItem != null)
                 {
