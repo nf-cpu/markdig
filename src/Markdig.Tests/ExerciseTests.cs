@@ -27,5 +27,11 @@ namespace Markdig.Tests
             var result = Markdown.ToHtml(markdown);
             Assert.AreEqual(expected, result);
         }
+        [Test]
+        public void Parse_EmptyDocument_TrackTrivia()
+        {
+            var document = Markdown.Parse("", trackTrivia: true);
+            Assert.IsNotNull(document);
+        }
     }
 }
