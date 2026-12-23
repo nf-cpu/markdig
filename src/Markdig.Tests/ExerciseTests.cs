@@ -25,5 +25,12 @@ namespace Markdig.Tests
             var html = Markdown.ToHtml("```\nname = \"Dana\" < > &\n```");
             Assert.AreEqual("<pre><code>name = &quot;Dana&quot; &lt; &gt; &amp;\n</code></pre>\n", html);
         }
+
+        [Test]
+        public void Parse_EmptyDocumentWithTrivia_DoesNotThrow()
+        {
+            var document = Markdown.Parse("", trackTrivia: true);
+            Assert.IsNotNull(document);
+        }
     }
 }
