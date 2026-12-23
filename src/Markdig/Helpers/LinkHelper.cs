@@ -519,7 +519,7 @@ namespace Markdig.Helpers
         }
 
         public static bool TryParseTitle<T>(ref T text, out string? title, out char enclosingCharacter) where T : ICharIterator
-        {
+                      {
             var buffer = new ValueStringBuilder(stackalloc char[ValueStringBuilder.StackallocThreshold]);
             enclosingCharacter = '\0';
 
@@ -553,6 +553,7 @@ namespace Markdig.Helpers
                         if (c == '\r' && text.PeekChar() == '\n')
                         {
                             buffer.Append('\n');
+                            text.SkipChar();
                         }
                         continue;
                     }
@@ -649,6 +650,7 @@ namespace Markdig.Helpers
                         if (c == '\r' && text.PeekChar() == '\n')
                         {
                             buffer.Append('\n');
+                            text.SkipChar();
                         }
                         continue;
                     }
