@@ -14,12 +14,21 @@ namespace Markdig.Tests
 
             Assert.AreEqual(code + "\n", text);
         }
+
         [Test]
         public void ToHtml_CodeBlock_StillEscapes()
         {
             var html = Markdown.ToHtml("```\nname = \"Dana\"\n```");
 
             Assert.AreEqual("<pre><code>name = &quot;Dana&quot;\n</code></pre>\n", html);
+        }
+
+        [Test]
+        public void Parse_EmptyDocumentWithTrivia_DoesNotThrow()
+        {
+            var document = Markdown.Parse("", trackTrivia: true);
+
+            Assert.IsNotNull(document);
         }
     }
 }
