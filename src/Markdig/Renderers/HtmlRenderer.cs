@@ -172,39 +172,27 @@ namespace Markdig.Renderers
                 {
                     case '<':
                         WriteRaw(content.Slice(previousOffset, i - previousOffset));
-                        if (EnableHtmlEscape)
-                        {
-                            WriteRaw("&lt;");
-                        }
+                        WriteRaw(EnableHtmlEscape ? "&lt;" : "<");
                         previousOffset = i + 1;
                         break;
                     case '>':
                         if (!softEscape)
                         {
                             WriteRaw(content.Slice(previousOffset, i - previousOffset));
-                            if (EnableHtmlEscape)
-                            {
-                                WriteRaw("&gt;");
-                            }
+                            WriteRaw(EnableHtmlEscape ? "&gt;" : ">");
                             previousOffset = i + 1;
                         }
                         break;
                     case '&':
                         WriteRaw(content.Slice(previousOffset, i - previousOffset));
-                        if (EnableHtmlEscape)
-                        {
-                            WriteRaw("&amp;");
-                        }
+                        WriteRaw(EnableHtmlEscape ? "&amp;" : "&");
                         previousOffset = i + 1;
                         break;
                     case '"':
                         if (!softEscape)
                         {
                             WriteRaw(content.Slice(previousOffset, i - previousOffset));
-                            if (EnableHtmlEscape)
-                            {
-                                WriteRaw("&quot;");
-                            }
+                            WriteRaw(EnableHtmlEscape ? "&quot;" : "\"");
                             previousOffset = i + 1;
                         }
                         break;
