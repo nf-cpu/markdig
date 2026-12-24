@@ -310,6 +310,12 @@ namespace Markdig.Parsers
                     state.Close(currentParent);
                     currentParent = null;
                 }
+                else
+                {
+                    // איפוס מוני שורות ריקות כשמוסיפים פריט חדש לרשימה קיימת
+                    currentParent.CountAllBlankLines = 0;
+                    currentParent.CountBlankLinesReset = 0;
+                }
             }
 
             if (currentParent is null)

@@ -49,5 +49,31 @@ namespace Markdig.Tests
             Assert.That(html, Does.Not.Contain("one\n\ntwo"));
             Assert.That(html, Does.Not.Contain("one\r\n\ntwo"));
         }
+        [Test]
+        public void Fix4_EmptyListItems_ShouldNotAbsorbFollowingParagraph()
+        {
+            var markdown = "-\n\n-\n\n  foo";
+            var html = Markdown.ToHtml(markdown).Replace("\r\n", "\n");
+
+            Assert.That(html, Is.EqualTo(
+                "<ul>\n" +
+                "<li></li>\n" +
+                "<li></li>\n" +
+                "</ul>\n" +
+                "<p>foo</p>\n"));
+        }
+
+        [Test]
+        public void Fix4_SingleEmptyListItem_ShouldNotAbsorbFollowingParagraph()
+        {
+            var markdown = "-\n\n  foo";
+            var html = Markdown.ToHtml(markdown).Replace("\r\n", "\n");
+
+            Assert.That(html, Is.EqualTo(
+                "<ul>\n" +
+                "<li></li>\n" +
+                "</ul>\n" +
+                "<p>foo</p>\n"));
+        }
     }
 }
