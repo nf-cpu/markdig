@@ -18,5 +18,11 @@ namespace Markdig.Tests
             var actual = Markdown.ToPlainText(markdown);
             Assert.AreEqual(expected, actual);
         }
+        [Test]
+        public void Bug2_ParseEmptyDocument_WithTrackTrivia_DoesNotThrow()
+        {
+            var document = Markdown.Parse("", trackTrivia: true);
+            Assert.That(document, Is.Not.Null);
+        }
     }
 }
