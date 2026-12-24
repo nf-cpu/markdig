@@ -301,7 +301,7 @@ namespace Markdig.Parsers
                 {
                     state.Close(currentListItem);
                 }
-
+                currentParent.CountBlankLinesReset = 0;
                 // Reset the list if it is a new list or a new type of bullet
                 if (currentParent.IsOrdered != isOrdered ||
                     currentParent.OrderedDelimiter != listInfo.OrderedDelimiter ||

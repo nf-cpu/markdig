@@ -44,5 +44,11 @@ namespace Markdig.Tests
             var link = document.Descendants<LinkInline>().First();
             Assert.AreEqual("one\r\ntwo", link.Title);
         }
+        [TestCase("-\n\n  foo", "<ul>\n<li></li>\n</ul>\n<p>foo</p>\n")]
+        [TestCase("-\n\n-\n\n  foo", "<ul>\n<li></li>\n<li></li>\n</ul>\n<p>foo</p>\n")]
+        public void ParagraphAfterEmptyListItem(string markdown, string expected)
+        {
+            Assert.AreEqual(expected, Markdown.ToHtml(markdown));
+        }
     }
 }
