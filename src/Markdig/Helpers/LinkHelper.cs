@@ -549,11 +549,14 @@ namespace Markdig.Helpers
                             }
                             hasOnlyWhiteSpacesSinceLastLine = -1;
                         }
-                        buffer.Append(c);
+
+                        buffer.Append('\n');
+
                         if (c == '\r' && text.PeekChar() == '\n')
                         {
-                            buffer.Append('\n');
+                            text.SkipChar();
                         }
+
                         continue;
                     }
 
@@ -645,11 +648,14 @@ namespace Markdig.Helpers
                             }
                             hasOnlyWhiteSpacesSinceLastLine = -1;
                         }
-                        buffer.Append(c);
+
+                        buffer.Append('\n');
+
                         if (c == '\r' && text.PeekChar() == '\n')
                         {
-                            buffer.Append('\n');
+                            text.SkipChar();
                         }
+
                         continue;
                     }
 

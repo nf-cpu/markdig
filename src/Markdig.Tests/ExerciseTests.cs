@@ -24,5 +24,30 @@ namespace Markdig.Tests
             var document = Markdown.Parse("", trackTrivia: true);
             Assert.That(document, Is.Not.Null);
         }
+        [TestCase("[a](b \"one\ntwo\")", "title=\"one\ntwo\"")]
+        [TestCase("[a](b \"one\r\ntwo\")", "title=\"one\ntwo\"")]
+        public void Bug3_LinkTitle_LineEndings_ShouldNotDuplicate(
+            string markdown, string expectedTitle)
+        {
+            var html = Markdown.ToHtml(markdown);
+
+            Assert.That(html, Does.Contain(expectedTitle));
+            Assert.That(html, Does.Not.Contain("one\n\ntwo"));
+            Assert.That(html, Does.Not.Contain("one\r\n\ntwo"));
+        }
+        [Test]
+        public void Bug3_LinkTitle_LineEndings_TrackTrivia_ShouldNotDuplicate()
+        {
+            var pipeline = new MarkdownPipelineBuilder()
+                .EnableTrackTrivia()
+                .Build();
+
+            var markdown = "[a](b \"one\r\ntwo\")";
+            var html = Markdown.ToHtml(markdown, pipeline);
+
+            Assert.That(html, Does.Contain("one\ntwo"));
+            Assert.That(html, Does.Not.Contain("one\n\ntwo"));
+            Assert.That(html, Does.Not.Contain("one\r\n\ntwo"));
+        }
     }
 }
