@@ -34,7 +34,7 @@
 
   <Target Name="GeneratedSpecsFile" BeforeTargets="BeforeCompile;CoreCompile" Inputs="@(ItemSpecExecutable);@(InputSpecFiles)" Outputs="@(ItemSpecExecutable->'%(RelativeDir)%(Filename).timestamp');@(InputSpecFiles->'%(RelativeDir)%(Filename).generated.cs')">
     <Message Importance="high" Text="Regenerating Specs Files" />
-    <Exec Command="dotnet $(SpecExecutable)" />
+    <Exec Command="dotnet &quot;$(SpecExecutable)" />
     <WriteLinesToFile File="$(SpecTimestamp)" Lines="$([System.DateTime]::Now)" />
     <ItemGroup>
       <FileWrites Include="$(SpecTimestamp)" />
