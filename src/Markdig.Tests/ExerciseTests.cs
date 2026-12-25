@@ -28,5 +28,10 @@ namespace Markdig.Tests
 
             Assert.That(html, Is.EqualTo("<pre><code>name = &quot;Dana&quot;\n</code></pre>\n"));
         }
+        [Test]
+        public void Parse_EmptyDocument_WithTrackTrivia_DoesNotThrow()
+        {
+            Assert.DoesNotThrow(() => Markdown.Parse("", trackTrivia: true));
+        }
     }
 }
