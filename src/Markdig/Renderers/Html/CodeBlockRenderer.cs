@@ -1,5 +1,5 @@
 // Copyright (c) Alexandre Mutel. All rights reserved.
-// This file is licensed under the BSD-Clause 2 license. 
+// This file is licensed under the BSD-Clause 2 license.
 // See the license.txt file in the project root for more information.
 
 using System;
@@ -49,7 +49,7 @@ namespace Markdig.Renderers.Html
                             .WriteRaw('>');
                 }
 
-                renderer.WriteLeafRawLines(obj, true, true, true);
+                renderer.WriteLeafRawLines(obj, true, renderer.EnableHtmlEscape, true);
 
                 if (renderer.EnableHtmlForBlock)
                 {
@@ -77,7 +77,7 @@ namespace Markdig.Renderers.Html
                     renderer.WriteRaw('>');
                 }
 
-                renderer.WriteLeafRawLines(obj, true, true);
+                renderer.WriteLeafRawLines(obj, true, renderer.EnableHtmlEscape);
 
                 if (renderer.EnableHtmlForBlock)
                 {
