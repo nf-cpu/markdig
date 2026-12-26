@@ -59,5 +59,22 @@ namespace Markdig.Tests
             var link = document.Descendants<LinkInline>().First();
             Assert.AreEqual("one\r\ntwo", link.Title);
         }
+        [Test]
+        public void List_SingleEmptyItemFollowedByIndentedParagraph_IsOutsideList()
+        {
+            var markdown = "-\n\n  foo";
+            var html = Markdown.ToHtml(markdown).Replace("\r\n", "\n");
+
+            Assert.AreEqual("<ul>\n<li></li>\n</ul>\n<p>foo</p>\n", html);
+        }
+
+        [Test]
+        public void List_TwoEmptyItemsFollowedByIndentedParagraph_DoesNotSwallowParagraph()
+        {
+            var markdown = "-\n\n-\n\n  foo";
+            var html = Markdown.ToHtml(markdown).Replace("\r\n", "\n");
+
+            Assert.AreEqual("<ul>\n<li></li>\n<li></li>\n</ul>\n<p>foo</p>\n", html);
+        }
     }
 }
