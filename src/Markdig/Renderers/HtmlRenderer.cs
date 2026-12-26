@@ -163,6 +163,12 @@ namespace Markdig.Renderers
 
         private void WriteEscapeSlow(ReadOnlySpan<char> content, bool softEscape = false)
         {
+            if (!EnableHtmlEscape)
+            {
+                Write(content);
+                return;
+            }
+
             WriteIndent();
 
             int previousOffset = 0;
