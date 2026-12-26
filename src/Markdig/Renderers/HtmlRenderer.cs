@@ -176,6 +176,7 @@ namespace Markdig.Renderers
                         {
                             WriteRaw("&lt;");
                         }
+                       
                         previousOffset = i + 1;
                         break;
                     case '>':
@@ -186,6 +187,7 @@ namespace Markdig.Renderers
                             {
                                 WriteRaw("&gt;");
                             }
+                            
                             previousOffset = i + 1;
                         }
                         break;
@@ -205,6 +207,7 @@ namespace Markdig.Renderers
                             {
                                 WriteRaw("&quot;");
                             }
+                          
                             previousOffset = i + 1;
                         }
                         break;
