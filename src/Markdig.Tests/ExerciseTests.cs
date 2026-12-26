@@ -51,5 +51,13 @@ namespace Markdig.Tests
 
             Assert.That(html, Does.Contain("title=\"one" + newLine + "two\""));
         }
+        [TestCase("-\n\n-\n\n  foo", "<ul>\n<li></li>\n<li></li>\n</ul>\n<p>foo</p>\n")]
+        [TestCase("-\n\n  foo", "<ul>\n<li></li>\n</ul>\n<p>foo</p>\n")]
+        public void ToHtml_EmptyListItem_DoesNotSwallowParagraph(string markdown, string expected)
+        {
+            var html = Markdown.ToHtml(markdown);
+
+            Assert.That(html, Is.EqualTo(expected));
+        }
     }
 }
