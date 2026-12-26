@@ -1,0 +1,82 @@
+*
+git checkout -b fixes 8e4a732e~1
+
+צריך את הלפני כי אני צריכה את הגרסה לפני שתוקן
+*
+failed: 0, succeeded: 3415, skipped: 1
+*
+Markdown.ToHtml ->MarkdownParser.Parse 
+Markdown.ToHtml -> ToHtml -> Render
+*
+מתשתמשת במחלקה HtmlRenderer
+משנה:
+EnableHtmlForBlock = false,
+EnableHtmlForInline = false,
+EnableHtmlEscape = false,
+
+נקראת בקבצים 
+AutoIdentifierExtension.cs
+HtmlMathBlockRenderer.cs
+HtmlMathInlineRenderer.cs
+Markdown.cs
+CodeInlineRenderer.cs
+HtmlEntityInlineRenderer.cs
+LiteralInlineRenderer.cs
+HtmlRenderer.cs
+התפקיד שלה זה לאפשר שימוש רגיל בתווים של html
+כשערכו false התווים הם טקסט רגיל 
+באג 1
+לא מצאתי את הבאג
+
+באג 2
+
+השגיאה היא שהתקבל פרמטר null
+המתודה: MarkdownParser.Parse
+linesBefore=null
+כי המסמך בבדיקה ריק אז השורה לפני היא null
+הקובץ:markdownparser
+המתודה: MarkdownParser.Parse
+השינוי
+ if (linesBefore is { Count: > 0 })
+ {
+     noBlocksFoundBlock.LinesAfter ??= new List<StringSlice>();
+     noBlocksFoundBlock.LinesAfter.AddRange(linesBefore);
+ }
+באג 3
+הבדיקה עם \r נכשלת ורק \n עוברת
+
+לא מצאתי את המתודה של הכותרת
+
+ תשובות שאלת תאוריה:
+1. git commit יוצר פקודה ששומרת את השינויים האחרונים 
+וgit push דוחף את הcommit או הענף לgithub 
+2. git log מראה את רשימת הcommit 
+ אני אשמתמש כדי לראות את כל הcommit שעשיתי כדי לבדוק שלא פספספתי משהו 
+git blame אומר מי עשה את השינוי
+3.fork משכפל את repo שיהיה בחשבון שלי
+ןclone מוריד את הrepo למחשב
+4.זה בקשה למיזוג הענף שלי בעף הראשי של המורה 
+פותחים מול של המורה כי המטרה היא למזג שם ולא להשאיר אצלי
+5.אדום: כתבי בדיקה- כותבים בדיקה מתאימה לבאג
+תיקון- מצתקנים את הבאג
+ירוק: הרצי הכול- מריצים ובודקים שאמת נהיה נכון והביקה ירוקה ועוברת
+6. 
+[Test]
+כשבודקים מתודה ולא מספר מקרים או שיש רק מקרה אחד
+המקביל :[Fact]
+[TestCase] 
+כדי לבדוק כמה דברים קשורים אפשר לשלוח ככה כמה דוגמאות לבדיקה 
+המקביל :
+[Theory] + [InlineData(...)]
+7.כדי לדעת שהיא באמת תוקנה אחר כך ככה רואים אם השינוי עבד 
+אם היא נכשלת סימן שהיא כתובה נכון על המקרה
+8. כדי לבדוק אם השינוי לא השפיע לרעה על חלקים אחרים בתוכנית
+9. 
+Go to Definition
+הולך להגרה של הפונקציה איפה שנמצא הפירוט שלה
+Find All References
+מביא את הרימה של כל המקומות שבנם הפונקציה מוזכרת
+בשני, כדי לראו איפה עוד קראו למתודה ואם זה משפיע שם 
+10. לעצור את הdebug בנקודה שאנחנו רוצים לבדוק 
+f10 רק מתקדם רגיל f11
+ נכנס לתוך פונקציות
