@@ -33,5 +33,23 @@ namespace Markdig.Tests
         {
             Assert.DoesNotThrow(() => Markdown.Parse("", trackTrivia: true));
         }
+        [TestCase("\n")]
+        [TestCase("\r\n")]
+        public void ToHtml_LinkTitle_KeepsSingleNewLine(string newLine)
+        {
+            var html = Markdown.ToHtml("[a](b 'one" + newLine + "two')");
+
+            Assert.That(html, Does.Contain("title=\"one" + newLine + "two\""));
+        }
+        [TestCase("\n")]
+        [TestCase("\r\n")]
+        public void ToHtml_LinkTitle_WithTrackTrivia_KeepsSingleNewLine(string newLine)
+        {
+            var pipeline = new MarkdownPipelineBuilder().EnableTrackTrivia().Build();
+
+            var html = Markdown.ToHtml("[a](b 'one" + newLine + "two')", pipeline);
+
+            Assert.That(html, Does.Contain("title=\"one" + newLine + "two\""));
+        }
     }
 }
