@@ -1,9 +1,11 @@
+using Markdig.Syntax;
+using Markdig.Syntax.Inlines;
+using NUnit.Framework;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using NUnit.Framework;
 
 namespace Markdig.Tests
 {
@@ -38,6 +40,24 @@ namespace Markdig.Tests
             var document = Markdown.Parse("", trackTrivia: true);
 
             Assert.IsNotNull(document);
+        }
+        [TestCase("\n", "one\ntwo")]
+        [TestCase("\r\n", "one\r\ntwo")]
+        public void LinkTitle_NewlineInTitle_DoesNotDuplicateNewline(string lineEnding, string expectedTitle)
+        {
+            var markdown = $"[a](b 'one{lineEnding}two')";
+            var html = Markdown.ToHtml(markdown);
+
+            StringAssert.Contains($"title=\"{expectedTitle}\"", html);
+        }
+        [Test]
+        public void LinkTitleTrivia_NewlineInTitle_DoesNotDuplicateNewline()
+        {
+            var markdown = "[a](b 'one\r\ntwo')";
+            var document = Markdown.Parse(markdown, trackTrivia: true);
+
+            var link = document.Descendants<LinkInline>().First();
+            Assert.AreEqual("one\r\ntwo", link.Title);
         }
     }
 }
